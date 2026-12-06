@@ -101,7 +101,7 @@ export default function ProductForm({ action, product, submitLabel, aiEnabled = 
             placeholder={"Flagship Solution\nMulti-device deals available"}
             className={fieldClass}
           />
-          <p className="mt-1 text-xs text-muted">Small pills above the title (flagship card only).</p>
+          <p className="mt-1 text-xs text-muted">Small pills above the title on the flagship card. On a wide card, the first line is the corner tag (e.g. &quot;New&quot;).</p>
         </div>
 
         <div>
@@ -115,7 +115,22 @@ export default function ProductForm({ action, product, submitLabel, aiEnabled = 
             placeholder={"Built for high volume | Capacity for busy counters."}
             className={fieldClass}
           />
-          <p className="mt-1 text-xs text-muted">Flagship card only — up to 4 are shown.</p>
+          <p className="mt-1 text-xs text-muted">
+            Up to 4 are shown. On a product that isn&apos;t the flagship, adding these turns its small
+            card into a wide card, with each line as a number tile (&quot;1% | Unlimited cashback&quot;).
+          </p>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-foreground">Key benefits (one per line)</label>
+          <textarea
+            name="highlights"
+            rows={4}
+            defaultValue={product?.highlights}
+            placeholder={"Apply and get a decision in 2 minutes\nUnlimited physical and virtual cards"}
+            className={fieldClass}
+          />
+          <p className="mt-1 text-xs text-muted">The tick list on a wide card. The service-line text shows as its small print.</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">

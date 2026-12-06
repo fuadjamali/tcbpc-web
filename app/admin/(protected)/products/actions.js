@@ -25,6 +25,7 @@ function readForm(formData) {
     isFlagship: formData.get("isFlagship") === "on",
     badges: formData.get("badges")?.toString().trim() || "",
     features: formData.get("features")?.toString().trim() || "",
+    highlights: formData.get("highlights")?.toString().trim() || "",
     serviceLabel: formData.get("serviceLabel")?.toString().trim() || "",
     serviceText: formData.get("serviceText")?.toString().trim() || "",
     ctaLabel: formData.get("ctaLabel")?.toString().trim() || "",

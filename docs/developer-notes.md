@@ -471,3 +471,12 @@ Dojo's brand guidelines).
 
 - `/admin/logo` has a **Header logo** (wide, light colours, name included): it replaces the badge and name text in the site header and footer (`branding.header_logo_url`). **Logo** is the square mark used in small slots.
 - Default favicon/app icons are `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png` (TC mark). TC artwork: `public/images/tcbpc/logo/`.
+
+## Wide product cards
+
+- A product that is **not** the flagship but has **feature cards** shows as a wide card under the small-card grid (`components/ProductShowcase.js`, `WideProductCard`): photo, up to 4 number tiles (feature cards as `Value | label`), a tick list from **Key benefits** (`products.highlights`, one per line), the service-line text as small print, the first badge as a corner tag (e.g. "New"), and the quote button.
+- Used for the Dojo Rewards Credit Card.
+
+## Local ports
+
+- Postgres: host port **5446** (`docker-compose.yml`); dev server: **3046** (`npm run dev`, `.claude/launch.json`). Chosen so they do not clash with other local projects (5432-5437, 5440; 3000, 3001, 3009, 3020, 3100).

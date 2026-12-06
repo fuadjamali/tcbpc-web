@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: tcbpc
       POSTGRES_DB: tcbpc_web
     ports:
-      - "5436:5432"
+      - "5446:5432"
     volumes:
       - tcbpc-web-db-data:/var/lib/postgresql/data
 

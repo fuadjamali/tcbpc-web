@@ -61,7 +61,7 @@ function runNextDev() {
   // shell:true with an argv array, since shells don't escape array elements the way spawn()
   // does without a shell. Nothing here is user input, but a single string sidesteps the warning
   // entirely rather than suppressing it.
-  const child = spawn("npx next dev", { stdio: "inherit", shell: true });
+  const child = spawn("npx next dev -p 3046", { stdio: "inherit", shell: true });
   // Forward Ctrl+C / termination signals to the child so `next dev` shuts down cleanly instead
   // of being orphaned when this wrapper process exits.
   for (const signal of ["SIGINT", "SIGTERM"]) {

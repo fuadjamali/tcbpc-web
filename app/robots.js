@@ -1,5 +1,5 @@
 export default function robots() {
-  const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
+  const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3046";
 
   return {
     rules: [

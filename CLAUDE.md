@@ -16,8 +16,8 @@ JWT) for admins, a separate HMAC-signed cookie for member login, Vercel Blob for
 ## Commands
 
 ```bash
-docker-compose up -d        # local Postgres (host port 5436, see docker-compose.yml)
-npm run dev                 # dev server
+docker-compose up -d        # local Postgres (host port 5446, see docker-compose.yml)
+npm run dev                 # dev server on http://localhost:3046
 npm run dev:full            # start DB container + dev server together
 npm run build               # production build
 npm run lint

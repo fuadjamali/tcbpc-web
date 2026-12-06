@@ -4,11 +4,11 @@
   "private": true,
   "author": "Fuad Jamali <fuad06@gmail.com>",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -p 3046",
     "dev:full": "node scripts/dev.js",
     "dev:full:ps1": "powershell -ExecutionPolicy Bypass -File scripts/dev.ps1",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 3046",
     "lint": "eslint",
     "seed": "node --env-file=.env.local scripts/seed.js",
     "seed:tcbpc": "node --env-file=.env.local scripts/seed-tcbpc.js",

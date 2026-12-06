@@ -69,7 +69,7 @@ Access control is enforced centrally in `proxy.js`.
    npm run dev
    ```
 
-   Visit [http://localhost:3000](http://localhost:3000). Sign in at `/admin/login` with the
+   Visit [http://localhost:3046](http://localhost:3046). Sign in at `/admin/login` with the
    seeded credentials.
 
 ### Why port 5433, not 5432?

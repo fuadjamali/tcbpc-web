@@ -20,7 +20,7 @@ const { register } = require("node:module");
 const { pathToFileURL } = require("node:url");
 register("./smoke-test-alias-loader.mjs", pathToFileURL(__filename));
 
-const BASE_URL = process.env.BASE_URL || "http://localhost:3000";
+const BASE_URL = process.env.BASE_URL || "http://localhost:3046";
 const TEST_PLAN = (process.env.TEST_PLAN || "premium").toLowerCase();
 
 // Mirrors lib/plan.js's tier structure — kept as a small, deliberately duplicated copy rather

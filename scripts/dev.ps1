@@ -61,5 +61,5 @@ if (-not (Wait-ForDb)) {
 
 Write-Host "Starting Next.js dev server..."
 Write-Host ""
-npx next dev
+npx next dev -p 3046
 exit $LASTEXITCODE

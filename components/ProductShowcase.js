@@ -1,5 +1,6 @@
 import {
   IconBolt,
+  IconCheck,
   IconBuildingStore,
   IconCash,
   IconCreditCard,
@@ -44,7 +45,9 @@ function QuoteLink({ href, topic, className, children }) {
 
 // The products section in the card-style design: one flagship product as a large spotlight card
 // (badges, feature cards, consultant-service line, button, and a photo preview), the remaining
-// products as a grid of smaller cards, and an optional "accepted payment methods" strip. Every
+// products as a grid of smaller cards, a wide card for any other product that has feature cards
+// (number tiles, a tick list of key benefits, small print), and an optional "accepted payment
+// methods" strip. Every
 // piece of copy comes from the products table (/admin/products) and Site Text (/admin/site-text).
 export default function ProductShowcase({
   flagship,
@@ -57,6 +60,9 @@ export default function ProductShowcase({
   const badges = splitLines(flagship?.badges);
   const features = parsePairs(flagship?.features).slice(0, 4);
   const methods = splitLines(paymentMethods);
+  // A non-flagship product with feature cards gets a wide card below the grid; the rest stay small.
+  const wide = others.filter((p) => parsePairs(p.features).length > 0);
+  const small = others.filter((p) => !wide.includes(p));
 
   return (
     <div>
@@ -143,13 +149,13 @@ export default function ProductShowcase({
         </div>
       )}
 
-      {others.length > 0 && (
+      {small.length > 0 && (
         <div
           className={`${flagship ? "mt-10" : ""} grid grid-cols-1 gap-6 md:grid-cols-2 ${
-            others.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+            small.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3"
           }`}
         >
-          {others.map((product) => {
+          {small.map((product) => {
             const Icon = CARD_ICONS[product.icon] || IconCreditCard;
             return (
               <div
@@ -203,6 +209,15 @@ export default function ProductShowcase({
         </div>
       )}
 
+      {wide.map((product, i) => (
+        <WideProductCard
+          key={product.id}
+          product={product}
+          quoteHref={quoteHref}
+          className={flagship || small.length > 0 || i > 0 ? "mt-6" : ""}
+        />
+      ))}
+
       {methods.length > 0 && (
         <div className="mt-10 flex flex-col items-center justify-between gap-4 rounded-2xl border border-foreground/10 bg-surface p-5 sm:flex-row">
           {paymentsLabel && (
@@ -238,6 +253,88 @@ export default function ProductShowcase({
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+// Wide card: photo on the left (on top on phones), then category, name, description, up to four
+// number tiles from the feature cards ("1% | Unlimited cashback on all spend"), the key-benefits
+// tick list, the service-line text as small print, and the quote button. The first badge, if any,
+// is a corner tag such as "New".
+function WideProductCard({ product, quoteHref, className }) {
+  const tiles = parsePairs(product.features).slice(0, 4);
+  const benefits = splitLines(product.highlights);
+  const tag = splitLines(product.badges)[0];
+
+  return (
+    <div
+      className={`relative overflow-hidden rounded-3xl border-2 border-brand-teal bg-surface shadow-sm ${className}`}
+    >
+      {tag && (
+        <span className="absolute right-4 top-4 z-10 rounded-full bg-brand-deep px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-teal">
+          {tag}
+        </span>
+      )}
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {product.image && (
+          <div className="bg-surface-alt lg:col-span-4">
+            {/* Admin-editable image source — plain <img>, same reasoning as the small cards. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={product.image}
+              alt={product.name}
+              loading="lazy"
+              className="aspect-square h-full w-full object-cover"
+            />
+          </div>
+        )}
+        <div className={`flex flex-col p-6 sm:p-9 ${product.image ? "lg:col-span-8" : "lg:col-span-12"}`}>
+          {product.category && (
+            <span className="pr-16 text-xs font-bold uppercase tracking-wider text-primary">
+              {product.category}
+            </span>
+          )}
+          <h3 className="mt-1 text-2xl font-extrabold text-foreground sm:text-3xl">{product.name}</h3>
+          {product.description && (
+            <p className="mt-2 leading-relaxed text-muted">{product.description}</p>
+          )}
+
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {tiles.map((tile) => (
+              <div key={tile.title} className="rounded-2xl bg-surface-alt p-3.5">
+                <div className="text-lg font-extrabold text-foreground">{tile.title}</div>
+                {tile.text && <div className="mt-0.5 text-xs text-muted">{tile.text}</div>}
+              </div>
+            ))}
+          </div>
+
+          {benefits.length > 0 && (
+            <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 text-sm text-foreground sm:grid-cols-2">
+              {benefits.map((benefit) => (
+                <li key={benefit} className="flex items-start gap-2">
+                  <IconCheck size={16} className="mt-0.5 shrink-0 text-primary" />
+                  <span>{benefit}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="mt-7 flex flex-col gap-4 border-t border-foreground/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+            {product.service_text ? (
+              <p className="text-xs text-muted">{product.service_text}</p>
+            ) : (
+              <span />
+            )}
+            <QuoteLink
+              href={quoteHref}
+              topic={product.cta_topic || product.name}
+              className="inline-flex shrink-0 items-center justify-center rounded-xl bg-brand-teal px-6 py-3.5 text-sm font-bold text-brand-ink shadow-md transition hover:bg-brand-teal-hover"
+            >
+              {product.cta_label || "Get a quote"}
+            </QuoteLink>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

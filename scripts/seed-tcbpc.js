@@ -11,7 +11,7 @@
 // does not set PLAN — the TC site runs on PLAN=basic (set it in .env.local / Vercel).
 //
 // Tables are created lazily by the app (no migrations directory), so they must exist first. Either
-// open the site once in a browser, or set BASE_URL (e.g. http://localhost:3000 or the deployed
+// open the site once in a browser, or set BASE_URL (e.g. http://localhost:3046 or the deployed
 // URL) and this script will request the needed pages itself to create them.
 //
 // Images are referenced as /images/tcbpc/* and live in public/images/tcbpc/ in this repo.
@@ -62,6 +62,7 @@ async function seed(client) {
   // lib/branding.js add them lazily too).
   await q(`ALTER TABLE business_info ADD COLUMN IF NOT EXISTS seo_title VARCHAR(120)`);
   await q(`ALTER TABLE branding ADD COLUMN IF NOT EXISTS header_logo_url VARCHAR(500)`);
+  await q(`ALTER TABLE products ADD COLUMN IF NOT EXISTS highlights TEXT`);
 
   await q(
     `UPDATE business_info SET name=$1, tagline=$2, description=$3, domain=$4, seo_title=$5, updated_at=now() WHERE id=1`,
@@ -194,16 +195,30 @@ async function seed(client) {
       ctaLabel: "Ask about remote payments", ctaTopic: "Pay Links and Virtual Terminal", icon: "link",
       photos: [["pay-links-app", "1:1", null, null]],
     },
+    {
+      // Shown as a wide card (it has feature cards but isn't the flagship). Facts from the Dojo x
+      // Capital on Tap flyer; individual offers ("pre-approved"), third-party ratings and
+      // "trusted by" counts are left out until confirmed.
+      id: 7, order: 7, category: "Business credit card · with Capital on Tap", price: "Ask about eligibility",
+      name: "Dojo Rewards Credit Card",
+      desc: "A Visa business credit card for limited companies and LLPs — you don't need to be a Dojo customer.",
+      badges: "New",
+      features: "1% | Unlimited cashback on all spend\n£250K | Credit limits up to\n£0 FX | No foreign exchange fees\n42 days | Up to, interest-free on purchases",
+      highlights: "Apply and get a decision in 2 minutes\nTop up with your own funds and spend instantly\nPay bills larger than your limit\nUnlimited physical and virtual cards\nReceipt upload and expense management\nApp and web portal, 24/7 support",
+      serviceText: "Credit subject to status and eligibility. Card issued by Capital on Tap.",
+      ctaLabel: "Ask about the Rewards Card", ctaTopic: "Dojo Rewards Credit Card", icon: "card",
+      photos: [["dojo-rewards-credit-card", "1:1", null, null]],
+    },
   ];
   for (const p of products) {
     const cover = p.photos.length ? `${IMG}/${p.photos[0][0]}.webp` : null;
     await q(
       `INSERT INTO products(id,name,description,price,image,category,display_order,is_flagship,badges,features,
-         service_label,service_text,cta_label,cta_topic,icon)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`,
+         service_label,service_text,cta_label,cta_topic,icon,highlights)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)`,
       [p.id, p.name, p.desc, p.price, cover, p.category, p.order, Boolean(p.flagship), p.badges || null,
         p.features || null, p.serviceLabel || null, p.serviceText || null, p.ctaLabel || null,
-        p.ctaTopic || null, p.icon || null]
+        p.ctaTopic || null, p.icon || null, p.highlights || null]
     );
     for (const [i, [file, ratio, label, caption]] of p.photos.entries()) {
       await q(

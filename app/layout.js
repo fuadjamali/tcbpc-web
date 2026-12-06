@@ -38,7 +38,7 @@ export async function generateMetadata() {
   if (branding.apple_icon_url) icons.apple = branding.apple_icon_url;
 
   return {
-    metadataBase: new URL(process.env.NEXTAUTH_URL || "http://localhost:3000"),
+    metadataBase: new URL(process.env.NEXTAUTH_URL || "http://localhost:3046"),
     title: {
       default: business.name,
       template: `%s — ${business.name}`,

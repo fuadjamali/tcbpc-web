@@ -19,7 +19,7 @@ const BRAND = { deep: "#003F33", ink: "#180F06", teal: "#3CEAC7", cream: "#F1F1E
 async function productImageUrl(product) {
   const src = product?.image;
   if (!src || !src.startsWith("/")) return null;
-  const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
+  const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3046";
   const png = new URL(src.replace(/\.webp$/i, ".png"), baseUrl).toString();
   if (!png.endsWith(".png")) return null;
   try {

@@ -9,7 +9,7 @@ function formatExpiry(date) {
 
 export default async function AdminMemberResetsPage() {
   const resets = await getPendingPasswordResets();
-  const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
+  const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3046";
 
   return (
     <div className="w-full max-w-3xl px-6">

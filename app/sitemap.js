@@ -7,7 +7,7 @@ import { getAllLegalPages } from "@/lib/legalPages";
 import siteConfig from "@/config/site";
 
 export default async function sitemap() {
-  const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3000";
+  const baseUrl = process.env.NEXTAUTH_URL || "http://localhost:3046";
   const [moduleStates, legalPages] = await Promise.all([getModuleStates(), getAllLegalPages()]);
 
   const entries = [

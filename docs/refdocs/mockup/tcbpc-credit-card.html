@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mockup: Dojo Rewards Credit Card product</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = { theme: { extend: { colors: {
+    deep: "#003F33", teal: "#3CEAC7", ink: "#180F06", cream: "#F1F1EC", alt: "#EEF0E8", muted: "#5b6a64", primary: "#0b7a68"
+  }, fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] } } } };
+</script>
+<style>
+  body { font-family: Inter, system-ui, sans-serif; background: #F1F1EC; color: #180F06; }
+  .note { background:#fef9c3; color:#713f12; padding:10px 16px; font:14px system-ui }
+  .img { background:#EEF0E8 }
+</style>
+</head>
+<body>
+<div class="note"><b>MOCKUP — nothing changed on the site yet.</b> Products section with the new Dojo Rewards Credit Card as a wide card under the four existing ones. Phone view at the bottom.</div>
+
+<main class="mx-auto max-w-7xl px-6 py-14">
+  <span class="mb-3 inline-block rounded-full bg-teal/30 px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary">Products &amp; services</span>
+  <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Dojo card machines &amp; setups for UK businesses</h2>
+  <p class="mt-2 text-muted">The right hardware and rates for how you trade.</p>
+  <p class="mt-6 rounded-xl border border-dashed border-ink/20 px-4 py-3 text-sm text-muted">… Dojo Go Max flagship card stays here, unchanged …</p>
+
+  <!-- existing four small cards (unchanged) -->
+  <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+    <div class="rounded-3xl border border-ink/10 bg-white p-7 shadow-sm"><div class="img -mx-7 -mt-7 mb-5 aspect-square overflow-hidden rounded-t-3xl"><img src="../../../public/images/tcbpc/dojo-pocket-1.webp" class="h-full w-full object-cover" alt=""></div><span class="text-xs font-bold uppercase tracking-wider text-primary">Compact</span><h3 class="mt-1 text-xl font-extrabold">Dojo Pocket</h3><p class="mt-2.5 text-sm text-muted">143 g handheld with 4G + Wi-Fi and an 8-hour battery.</p></div>
+    <div class="rounded-3xl border border-ink/10 bg-white p-7 shadow-sm"><div class="img -mx-7 -mt-7 mb-5 aspect-square overflow-hidden rounded-t-3xl"><img src="../../../public/images/tcbpc/tap-to-pay-iphone.webp" class="h-full w-full object-cover" alt=""></div><span class="text-xs font-bold uppercase tracking-wider text-primary">No extra hardware</span><h3 class="mt-1 text-xl font-extrabold">Tap to Pay on iPhone</h3><p class="mt-2.5 text-sm text-muted">Take contactless payments anywhere with just your iPhone.</p></div>
+    <div class="rounded-3xl border border-ink/10 bg-white p-7 shadow-sm"><div class="img -mx-7 -mt-7 mb-5 aspect-square overflow-hidden rounded-t-3xl"><img src="../../../public/images/tcbpc/epos-integration.webp" class="h-full w-full object-cover" alt=""></div><span class="text-xs font-bold uppercase tracking-wider text-primary">450+ systems</span><h3 class="mt-1 text-xl font-extrabold">EPOS integration</h3><p class="mt-2.5 text-sm text-muted">Totals go straight from your till — no manual keying.</p></div>
+    <div class="rounded-3xl border border-ink/10 bg-white p-7 shadow-sm"><div class="img -mx-7 -mt-7 mb-5 aspect-square overflow-hidden rounded-t-3xl"><img src="../../../public/images/tcbpc/pay-links-app.webp" class="h-full w-full object-cover" alt=""></div><span class="text-xs font-bold uppercase tracking-wider text-primary">Remote payments</span><h3 class="mt-1 text-xl font-extrabold">Pay links &amp; virtual terminal</h3><p class="mt-2.5 text-sm text-muted">Take card payments by phone, SMS or email link.</p></div>
+  </div>
+
+  <!-- NEW: wide product card -->
+  <div class="relative mt-6 overflow-hidden rounded-3xl border-2 border-teal bg-white shadow-sm">
+    <span class="absolute right-4 top-4 rounded-full bg-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-900">New</span>
+    <div class="grid grid-cols-1 lg:grid-cols-12">
+      <div class="img lg:col-span-4"><img src="../../../public/images/tcbpc/dojo-rewards-credit-card.webp" class="aspect-square h-full w-full object-cover" alt="Dojo Rewards Credit Card"></div>
+      <div class="flex flex-col p-7 sm:p-9 lg:col-span-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-primary">Business credit card · with Capital on Tap</span>
+        <h3 class="mt-1 text-2xl font-extrabold sm:text-3xl">Dojo Rewards Credit Card</h3>
+        <p class="mt-2 text-muted">A Visa business credit card for limited companies and LLPs — you don't need to be a Dojo customer.</p>
+
+        <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="rounded-2xl bg-alt p-3.5"><div class="text-lg font-extrabold text-deep">1%</div><div class="text-xs text-muted">Unlimited cashback on all spend</div></div>
+          <div class="rounded-2xl bg-alt p-3.5"><div class="text-lg font-extrabold text-deep">£250K</div><div class="text-xs text-muted">Credit limits up to</div></div>
+          <div class="rounded-2xl bg-alt p-3.5"><div class="text-lg font-extrabold text-deep">£0 FX</div><div class="text-xs text-muted">No foreign exchange fees</div></div>
+          <div class="rounded-2xl bg-alt p-3.5"><div class="text-lg font-extrabold text-deep">42 days</div><div class="text-xs text-muted">Up to, interest-free on purchases</div></div>
+        </div>
+
+        <ul class="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+          <li class="flex gap-2"><span class="text-primary">✓</span>Apply and get a decision in 2 minutes</li>
+          <li class="flex gap-2"><span class="text-primary">✓</span>Top up with your own funds and spend instantly</li>
+          <li class="flex gap-2"><span class="text-primary">✓</span>Pay bills larger than your limit</li>
+          <li class="flex gap-2"><span class="text-primary">✓</span>Unlimited physical and virtual cards</li>
+          <li class="flex gap-2"><span class="text-primary">✓</span>Receipt upload and expense management</li>
+          <li class="flex gap-2"><span class="text-primary">✓</span>App and web portal, 24/7 support</li>
+        </ul>
+
+        <div class="mt-7 flex flex-col gap-4 border-t border-ink/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-xs text-muted">Credit subject to status and eligibility. Card issued by Capital on Tap.</p>
+          <a class="inline-flex items-center justify-center rounded-xl bg-teal px-6 py-3.5 text-sm font-bold text-ink shadow-md" href="#">Ask about the Rewards Card</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="mt-16 text-sm font-bold uppercase tracking-wider text-muted">Phone view (375px)</h3>
+  <div class="mt-4 w-[375px] max-w-full rounded-[2rem] border-8 border-ink/80 bg-cream p-4">
+    <div class="overflow-hidden rounded-3xl border-2 border-teal bg-white">
+      <div class="img relative"><img src="../../../public/images/tcbpc/dojo-rewards-credit-card.webp" class="aspect-square w-full object-cover" alt=""><span class="absolute right-3 top-3 rounded-full bg-amber-200 px-2.5 py-0.5 text-[10px] font-bold uppercase text-amber-900">New</span></div>
+      <div class="p-6">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Business credit card · with Capital on Tap</span>
+        <h3 class="mt-1 text-xl font-extrabold">Dojo Rewards Credit Card</h3>
+        <p class="mt-2 text-sm text-muted">A Visa business credit card for limited companies and LLPs — you don't need to be a Dojo customer.</p>
+        <div class="mt-4 grid grid-cols-2 gap-2.5">
+          <div class="rounded-2xl bg-alt p-3"><div class="font-extrabold text-deep">1%</div><div class="text-[11px] text-muted">Unlimited cashback</div></div>
+          <div class="rounded-2xl bg-alt p-3"><div class="font-extrabold text-deep">£250K</div><div class="text-[11px] text-muted">Credit limits up to</div></div>
+          <div class="rounded-2xl bg-alt p-3"><div class="font-extrabold text-deep">£0 FX</div><div class="text-[11px] text-muted">No FX fees</div></div>
+          <div class="rounded-2xl bg-alt p-3"><div class="font-extrabold text-deep">42 days</div><div class="text-[11px] text-muted">Interest-free, up to</div></div>
+        </div>
+        <ul class="mt-4 space-y-1.5 text-sm"><li>✓ Decision in 2 minutes</li><li>✓ Unlimited physical and virtual cards</li><li>✓ Receipt upload and expenses</li><li class="text-muted">+ 3 more</li></ul>
+        <a class="mt-5 flex justify-center rounded-xl bg-teal px-6 py-3.5 text-sm font-bold text-ink" href="#">Ask about the Rewards Card</a>
+        <p class="mt-3 text-[11px] text-muted">Credit subject to status and eligibility. Card issued by Capital on Tap.</p>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
