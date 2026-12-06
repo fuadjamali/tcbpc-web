@@ -277,14 +277,17 @@ function WideProductCard({ product, quoteHref, className }) {
       )}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {product.image && (
-          <div className="bg-surface-alt lg:col-span-4">
+          // The whole photo, centred with room around it (object-contain, never cropped), over a
+          // soft backdrop — so a product shot on a transparent background, like the credit card,
+          // sits fully inside the frame at every width.
+          <div className="flex items-center justify-center bg-gradient-to-br from-surface-alt to-brand-teal/15 p-8 sm:p-10 lg:col-span-4 lg:p-8">
             {/* Admin-editable image source — plain <img>, same reasoning as the small cards. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={product.image}
               alt={product.name}
               loading="lazy"
-              className="aspect-square h-full w-full object-cover"
+              className="h-auto max-h-80 w-full max-w-sm object-contain"
             />
           </div>
         )}
