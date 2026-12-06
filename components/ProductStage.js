@@ -23,6 +23,10 @@ export default function ProductStage({ photos, size = 380, chipsClassName = "", 
   const [{ index, previous }, setSlide] = useState({ index: 0, previous: null });
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
+  // Photos other than the hero's first one (and their light-sweep masks, which CSS loads eagerly)
+  // are only rendered once the page has finished loading, so they don't compete with the main
+  // image for bandwidth on a slow phone connection.
+  const [loadRest, setLoadRest] = useState(false);
   const stageRef = useRef(null);
   const tiltRef = useRef(null);
   const floorRef = useRef(null);
@@ -39,12 +43,25 @@ export default function ProductStage({ photos, size = 380, chipsClassName = "", 
   }, []);
 
   useEffect(() => {
-    if (count < 2 || paused || reduced) return undefined;
+    let timer;
+    const go = () => {
+      timer = setTimeout(() => setLoadRest(true), 400);
+    };
+    if (document.readyState === "complete") go();
+    else window.addEventListener("load", go, { once: true });
+    return () => {
+      window.removeEventListener("load", go);
+      clearTimeout(timer);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (count < 2 || paused || reduced || !loadRest) return undefined;
     const id = setInterval(() => {
       setSlide((s) => ({ previous: s.index, index: (s.index + 1) % count }));
     }, INTERVAL_MS);
     return () => clearInterval(id);
-  }, [count, paused, reduced]);
+  }, [count, paused, reduced, loadRest]);
 
   // scroll + mouse tilt
   useEffect(() => {
@@ -87,6 +104,7 @@ export default function ProductStage({ photos, size = 380, chipsClassName = "", 
   if (count === 0) return null;
 
   function goTo(i) {
+    setLoadRest(true);
     setSlide((s) => (s.index === i ? s : { previous: s.index, index: i }));
   }
   const active = photos[index];
@@ -96,6 +114,7 @@ export default function ProductStage({ photos, size = 380, chipsClassName = "", 
   // and doesn't compete with the real hero image for bandwidth on a slow connection.
   const imgLoading = (i) =>
     i === 0 && priority ? { fetchPriority: "high" } : { loading: "lazy" };
+  const isReady = (i) => loadRest || (i === 0 && priority);
 
   return (
     <div
@@ -119,14 +138,16 @@ export default function ProductStage({ photos, size = 380, chipsClassName = "", 
           filter:drop-shadow(0 0 1px rgba(60,234,199,.5)) drop-shadow(0 2px 2px rgba(0,0,0,.35)) drop-shadow(0 30px 26px rgba(0,0,0,.5));
           -webkit-box-reflect:below 2px linear-gradient(transparent 80%, rgba(255,255,255,.12)); }
         /* "flash" light sweep: one soft, narrow highlight glides across the product once it has landed */
-        .ps-sheen { position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; opacity:0;
+        .ps-sheen { position:absolute; inset:0; overflow:hidden; pointer-events:none; mix-blend-mode:screen; opacity:0;
+          -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
+        .ps-sheen::before { content:""; position:absolute; top:0; bottom:0; left:0; width:320%;
           background:linear-gradient(115deg, transparent 38%, rgba(255,255,255,.08) 44%, rgba(255,255,255,.7) 50%,
             rgba(200,255,240,.28) 53%, transparent 60%);
-          background-size:320% 100%; background-repeat:no-repeat; background-position:140% 0;
-          -webkit-mask-size:100% 100%; mask-size:100% 100%; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
-        .ps-on .ps-sheen { animation:ps-sweep 1.15s cubic-bezier(.45,0,.2,1) .7s both; }
-        @keyframes ps-sweep { 0% { background-position:140% 0; opacity:0 } 12%,80% { opacity:1 }
-          100% { background-position:-40% 0; opacity:0 } }
+          transform:translateX(-96.25%); }
+        .ps-on .ps-sheen { animation:ps-sweep-o 1.15s cubic-bezier(.45,0,.2,1) .7s both; }
+        .ps-on .ps-sheen::before { animation:ps-sweep 1.15s cubic-bezier(.45,0,.2,1) .7s both; }
+        @keyframes ps-sweep { from { transform:translateX(-96.25%) } to { transform:translateX(27.5%) } }
+        @keyframes ps-sweep-o { 0% { opacity:0 } 12%,80% { opacity:1 } 100% { opacity:0 } }
         /* soft glow that blooms behind the product as each photo arrives */
         .ps-flare { position:absolute; left:50%; bottom:18%; width:78%; max-width:320px; aspect-ratio:1; pointer-events:none;
           transform:translateX(-50%) scale(.6); opacity:0; border-radius:9999px;
@@ -137,7 +158,7 @@ export default function ProductStage({ photos, size = 380, chipsClassName = "", 
         @keyframes ps-float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-10px) } }
         .ps-float { animation:ps-float 4.5s ease-in-out infinite; }
         @keyframes ps-fill { from { width:0 } to { width:100% } }
-        @media (prefers-reduced-motion: reduce) { .ps-float, .ps-on .ps-sheen, .ps-flare { animation:none } .ps-shot, .ps-shot.ps-out { transition:opacity .3s; filter:none; transform:none } }
+        @media (prefers-reduced-motion: reduce) { .ps-float, .ps-on .ps-sheen, .ps-on .ps-sheen::before, .ps-flare { animation:none } .ps-shot, .ps-shot.ps-out { transition:opacity .3s; filter:none; transform:none } }
       `}</style>
 
       <div className="relative" style={{ perspective: "1400px" }}>
@@ -162,7 +183,7 @@ export default function ProductStage({ photos, size = 380, chipsClassName = "", 
                   className={`ps-shot ${i === index ? "ps-on" : ""} ${i === previous && i !== index ? "ps-out" : ""}`}
                   aria-hidden={i !== index}
                 >
-                  {isCutout(photo) ? (
+                  {!isReady(i) ? null : isCutout(photo) ? (
                     <span className="ps-frame">
                       {/* Admin-editable image source — plain <img>, same reasoning as products. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}

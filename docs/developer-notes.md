@@ -480,3 +480,10 @@ Dojo's brand guidelines).
 ## Local ports
 
 - Postgres: host port **5446** (`docker-compose.yml`); dev server: **3046** (`npm run dev`, `.claude/launch.json`). Chosen so they do not clash with other local projects (5432-5437, 5440; 3000, 3001, 3009, 3020, 3100).
+
+## Mobile performance
+
+- No NextAuth `SessionProvider` in the root layout: nothing on the site calls `useSession`, and `signIn`/`signOut` work without it. Keeping it out saves its JavaScript and an `/api/auth/session` request on every public page load.
+- `experimental.inlineCss` (next.config.mjs) inlines the Tailwind CSS into the HTML, removing the render-blocking stylesheet request. Production builds only.
+- `ProductStage` renders photos other than the hero's first one (and their light-sweep masks, which CSS would load eagerly) only after the window `load` event, so they don't compete with the LCP image. The sweep animates `transform` (composited), not `background-position`.
+- Keep hero cut-outs around 30 KB (WebP q80) and the header logo at ~2x its display size (440x103).

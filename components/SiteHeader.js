@@ -39,7 +39,7 @@ export default function SiteHeader({
           {headerLogoUrl ? (
             // Admin-editable URL — plain <img>.
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={headerLogoUrl} alt={businessName} className="h-11 w-auto sm:h-12" />
+            <img src={headerLogoUrl} alt={businessName} width={440} height={103} className="h-11 w-auto sm:h-12" />
           ) : (
             <>
               {logoUrl ? (

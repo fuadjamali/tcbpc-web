@@ -16,6 +16,9 @@ const securityHeaders = [
 
 const nextConfig = {
   experimental: {
+    // Inline the (small, Tailwind) stylesheet into the HTML so the first paint doesn't wait for a
+    // separate render-blocking CSS request — worth ~150ms of LCP on a slow phone connection.
+    inlineCss: true,
     serverActions: {
       // Matches lib/blob.js's MAX_UPLOAD_BYTES and Vercel's own hard ceiling for
       // Server Action request bodies — Next.js defaults this to 1MB, which silently

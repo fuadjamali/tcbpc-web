@@ -1,5 +1,4 @@
 import { Inter, Geist_Mono } from "next/font/google";
-import SessionProviderWrapper from "@/components/SessionProviderWrapper";
 import ThemeScript from "@/components/ThemeScript";
 import { CartProvider } from "@/components/CartContext";
 import { BusinessNameProvider } from "@/components/BusinessNameContext";
@@ -105,9 +104,7 @@ export default async function RootLayout({ children }) {
         )}
         <BusinessNameProvider name={business.name}>
           <LogoProvider logoUrl={branding.logo_url} headerLogoUrl={branding.header_logo_url}>
-            <SessionProviderWrapper>
-              <CartProvider>{children}</CartProvider>
-            </SessionProviderWrapper>
+            <CartProvider>{children}</CartProvider>
           </LogoProvider>
         </BusinessNameProvider>
       </body>
